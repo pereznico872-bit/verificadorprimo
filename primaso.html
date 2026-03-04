@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Verificador de números primos</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background-color:#f4f6f9;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    background:white;
+    padding:40px;
+    border-radius:10px;
+    box-shadow:0px 5px 20px rgba(0,0,0,0.1);
+    text-align:center;
+}
+
+h2{
+    color:#333;
+}
+
+input{
+    padding:10px;
+    font-size:16px;
+    margin-top:10px;
+}
+
+button{
+    padding:10px 20px;
+    font-size:16px;
+    background:#007BFF;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+#resultado{
+    margin-top:20px;
+    font-size:20px;
+    font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Verificador de números primos</h2>
+
+<input type="number" id="numero" placeholder="Ingrese un número">
+<br><br>
+<button onclick="verificar()">Comprobar</button>
+
+<p id="resultado"></p>
+
+</div>
+
+<script>
+
+function verificar(){
+
+let num = document.getElementById("numero").value;
+let cont = 0;
+
+for(let i=1;i<=num;i++){
+
+    if(num%i==0){
+        cont++;
+    }
+
+}
+
+if(cont==2){
+    document.getElementById("resultado").innerText="El número es PRIMO";
+}
+else{
+    document.getElementById("resultado").innerText="El número NO es primo";
+}
+
+}
+
+</script>
+
+</body>
+</html>
